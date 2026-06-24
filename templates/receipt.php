@@ -7,6 +7,7 @@ use Cs85\Module2A\Presentation\ReceiptViewModel;
 /** @var ReceiptViewModel $viewModel */
 /** @var string $pageTitle */
 /** @var string $eyebrow */
+/** @var bool $hasSubmittedOrder */
 
 $escape = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 $orderSummary = $viewModel->orderSummary();
@@ -44,7 +45,7 @@ $orderSummary = $viewModel->orderSummary();
         }
 
         .receipt {
-            width: min(100%, 540px);
+            width: min(100%, 720px);
             overflow: hidden;
             border: 1px solid var(--line);
             border-radius: 8px;
@@ -56,6 +57,32 @@ $orderSummary = $viewModel->orderSummary();
             padding: 28px 28px 22px;
             color: var(--paper);
             background: linear-gradient(135deg, var(--ink), #0f766e);
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 22px;
+        }
+
+        .home-link,
+        button {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .home-link {
+            padding: 0 16px;
+            color: var(--ink);
+            background: var(--gold);
         }
 
         .eyebrow {
@@ -109,6 +136,69 @@ $orderSummary = $viewModel->orderSummary();
             padding: 24px 28px 28px;
         }
 
+        .input-panel {
+            padding: 24px 28px 28px;
+            border-bottom: 1px solid var(--line);
+            background: #f8fafc;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        label {
+            display: grid;
+            gap: 7px;
+            color: var(--graphite);
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        select,
+        input[type="text"] {
+            width: 100%;
+            min-height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--ink);
+            font: inherit;
+            background: var(--paper);
+        }
+
+        .checkbox-row {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--paper);
+            text-transform: none;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #0f766e;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 18px;
+        }
+
+        button {
+            padding: 0 20px;
+            color: var(--paper);
+            background: #0f766e;
+        }
+
         ul {
             list-style: none;
             margin: 0;
@@ -153,6 +243,16 @@ $orderSummary = $viewModel->orderSummary();
             font-weight: 900;
         }
 
+        .empty-state {
+            margin: 0;
+            padding: 20px;
+            border: 1px solid rgba(20, 184, 166, 0.28);
+            border-radius: 8px;
+            color: var(--graphite);
+            background: #f0fdfa;
+            line-height: 1.55;
+        }
+
         @media (max-width: 560px) {
             body {
                 padding: 18px;
@@ -160,12 +260,14 @@ $orderSummary = $viewModel->orderSummary();
 
             .receipt-header,
             .receipt-body,
-            .meta {
+            .meta,
+            .input-panel {
                 padding-left: 20px;
                 padding-right: 20px;
             }
 
-            .meta {
+            .meta,
+            .input-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -174,9 +276,63 @@ $orderSummary = $viewModel->orderSummary();
 <body>
 <div class="receipt">
     <div class="receipt-header">
+        <div class="top-actions">
+            <a class="home-link" href="../index.php">Home</a>
+        </div>
         <p class="eyebrow"><?= $escape($eyebrow); ?></p>
         <h1>Order Summary</h1>
     </div>
+
+    <form class="input-panel" method="get">
+        <input type="hidden" name="calculate" value="1">
+
+        <div class="input-grid" aria-label="Order inputs">
+            <label>
+                Size
+                <select name="size">
+                    <?php foreach (['S', 'M', 'L', 'XL'] as $sizeOption): ?>
+                        <option value="<?= $escape($sizeOption); ?>" <?= $orderSummary['size'] === $sizeOption ? 'selected' : ''; ?>>
+                            <?= $escape($sizeOption); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+
+            <label>
+                Color
+                <select name="color">
+                    <?php foreach (['Black', 'White', 'Sunset Orange', 'Ocean Blue'] as $colorOption): ?>
+                        <option value="<?= $escape($colorOption); ?>" <?= $orderSummary['color'] === $colorOption ? 'selected' : ''; ?>>
+                            <?= $escape($colorOption); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+
+            <label>
+                First Name
+                <input type="text" name="customer_first_name" value="<?= $escape($orderSummary['customer_first_name']); ?>">
+            </label>
+
+            <label>
+                Custom Text
+                <span class="checkbox-row">
+                    <input type="checkbox" name="is_customized" value="1" <?= $orderSummary['customized'] === 'Yes' ? 'checked' : ''; ?>>
+                    Add customization
+                </span>
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit">Calculate Price</button>
+        </div>
+    </form>
+
+    <?php if (! $hasSubmittedOrder): ?>
+        <div class="receipt-body">
+            <p class="empty-state">Choose the order details, then calculate the price.</p>
+        </div>
+    <?php else: ?>
 
     <section class="meta" aria-label="Order configuration">
         <div>
@@ -190,6 +346,10 @@ $orderSummary = $viewModel->orderSummary();
         <div>
             <span>Custom</span>
             <strong><?= $escape($orderSummary['customized']); ?></strong>
+        </div>
+        <div>
+            <span>First Name</span>
+            <strong><?= $escape($orderSummary['customer_first_name']); ?></strong>
         </div>
     </section>
 
@@ -210,6 +370,7 @@ $orderSummary = $viewModel->orderSummary();
             </li>
         </ul>
     </div>
+    <?php endif; ?>
 </div>
 </body>
 </html>

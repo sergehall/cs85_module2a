@@ -15,7 +15,7 @@ final class ReceiptViewModel
     }
 
     /**
-     * @return array{size:string,color:string,customized:string}
+     * @return array{size:string,color:string,customized:string,customer_first_name:string}
      */
     public function orderSummary(): array
     {
@@ -25,6 +25,7 @@ final class ReceiptViewModel
             'size' => $order->size(),
             'color' => $order->color(),
             'customized' => $order->isCustomized() ? 'Yes' : 'No',
+            'customer_first_name' => $order->customerFirstName(),
         ];
     }
 
@@ -35,10 +36,12 @@ final class ReceiptViewModel
     {
         $items = [];
 
-        foreach ($this->quote->lineItems() as $lineItem) {
+        foreach ($this->quote->lineItems() as $index => $lineItem) {
             $items[] = [
                 'label' => $lineItem->label(),
-                'amount' => MoneyFormatter::dollars($lineItem->amountCents()),
+                'amount' => $index === 0
+                    ? MoneyFormatter::total($lineItem->amountCents())
+                    : MoneyFormatter::dollars($lineItem->amountCents()),
                 'is_discount' => $lineItem->isDiscount(),
             ];
         }
