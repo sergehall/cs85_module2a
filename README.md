@@ -32,6 +32,8 @@ Then open:
 http://127.0.0.1:8085/module2a/price_engine_refactored.php
 ```
 
+If port `8085` is already busy, the script will automatically try the next available port and print the correct links.
+
 To use a different port:
 
 ```bash
