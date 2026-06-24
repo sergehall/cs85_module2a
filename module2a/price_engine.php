@@ -47,6 +47,25 @@
             background: linear-gradient(135deg, var(--ink), #0f766e);
         }
 
+        .top-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 22px;
+        }
+
+        .home-link {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            border-radius: 8px;
+            color: var(--ink);
+            font-weight: 800;
+            text-decoration: none;
+            background: var(--gold);
+        }
+
         .eyebrow {
             margin: 0 0 10px;
             color: var(--gold);
@@ -159,6 +178,9 @@
 <body>
 <div class="receipt">
     <div class="receipt-header">
+        <div class="top-actions">
+            <a class="home-link" href="../index.php">Home</a>
+        </div>
         <p class="eyebrow">Part A - first draft</p>
         <h1>Order Summary</h1>
     </div>
