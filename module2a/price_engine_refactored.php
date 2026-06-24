@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 use Cs85\Module2A\Application\QuoteTShirtOrder;
 use Cs85\Module2A\Domain\Pricing\TShirtPriceCalculator;
+use Cs85\Module2A\Presentation\OrderInputFactory;
 use Cs85\Module2A\Presentation\ReceiptViewModel;
 
 require_once dirname(__DIR__) . '/bootstrap/autoload.php';
 
-$config = require dirname(__DIR__) . '/config/order.php';
+$defaults = require dirname(__DIR__) . '/config/order.php';
+$hasSubmittedOrder = isset($_GET['calculate']);
+$config = (new OrderInputFactory())->fromQuery($defaults, $_GET);
 
 $quote = (new QuoteTShirtOrder(new TShirtPriceCalculator()))->handle($config);
 $viewModel = new ReceiptViewModel($quote);
