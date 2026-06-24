@@ -38,6 +38,8 @@ Then open:
 http://127.0.0.1:8085/module2a/price_engine_refactored.php
 ```
 
+Use the form on the page to choose size, color, customization, and first name. After pressing `Calculate Price`, the page shows the original order inputs and the final price breakdown.
+
 If port `8085` is already busy, the script will automatically try the next available port and print the correct links.
 
 To use a different port:
@@ -60,7 +62,7 @@ http://cs85_projects.test/module2a/price_engine_refactored.php
 
 ## Test Values
 
-Part A has its configuration block inside `module2a/price_engine.php`. The professional Part B version uses `config/order.php` so the page, pricing rules, and test data stay separate.
+Part A has its configuration block inside `module2a/price_engine.php`. The professional Part B version uses `config/order.php` as default values, then lets you test inputs through the browser form.
 
 Change these values to test every rule:
 
