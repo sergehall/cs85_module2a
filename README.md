@@ -17,6 +17,27 @@ http://cs85_module2a.test/module2a/price_engine.php
 http://cs85_module2a.test/module2a/price_engine_refactored.php
 ```
 
+## Quick Start
+
+From the project folder, run:
+
+```bash
+chmod +x scripts/start-server.sh
+./scripts/start-server.sh
+```
+
+Then open:
+
+```text
+http://127.0.0.1:8085/module2a/price_engine_refactored.php
+```
+
+To use a different port:
+
+```bash
+PORT=8090 ./scripts/start-server.sh
+```
+
 If your instructor expects the exact course URL from the assignment, copy the `module2a` folder into the web root for `cs85_projects.test` and use:
 
 ```text
