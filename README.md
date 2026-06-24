@@ -5,8 +5,14 @@ This project completes Module 2 Assignment 2A for CS85 PHP Programming.
 ## Files
 
 - `module2a/price_engine.php` - Part A implementation using simple `if` statements only.
-- `module2a/price_engine_refactored.php` - Part B refactor using `if/elseif/else` and compound operators where they improve readability.
+- `module2a/price_engine_refactored.php` - Part B entry point that delegates pricing to domain classes.
+- `config/order.php` - Test order configuration.
+- `src/Domain/Order` - Order data model.
+- `src/Domain/Pricing` - Pricing rules, line items, quote totals, and money formatting.
+- `src/Application` - Use case that turns configuration into a price quote.
+- `src/Presentation` and `templates` - View model and HTML receipt template.
 - `index.php` - A small project landing page that links to both assignment pages.
+- `scripts/verify-pricing.php` - Fast pricing smoke checks for important rule combinations.
 
 ## Local URLs
 
@@ -40,6 +46,12 @@ To use a different port:
 PORT=8090 ./scripts/start-server.sh
 ```
 
+To verify the pricing rules from the command line:
+
+```bash
+php scripts/verify-pricing.php
+```
+
 If your instructor expects the exact course URL from the assignment, copy the `module2a` folder into the web root for `cs85_projects.test` and use:
 
 ```text
@@ -48,7 +60,9 @@ http://cs85_projects.test/module2a/price_engine_refactored.php
 
 ## Test Values
 
-The configuration block at the top of each PHP file can be changed to test every rule:
+Part A has its configuration block inside `module2a/price_engine.php`. The professional Part B version uses `config/order.php` so the page, pricing rules, and test data stay separate.
+
+Change these values to test every rule:
 
 - `S`, `M`, `L`, and `XL` sizes
 - regular and premium colors
